@@ -21,6 +21,7 @@ app.use(cors({
   origin: [
     'http://localhost:3000',
     'http://localhost:3001',
+    'https://kristalball-frontend.netlify.app',
     process.env.FRONTEND_URL
   ].filter(Boolean),
   credentials: true
@@ -50,6 +51,22 @@ app.get('/health', (req, res) => {
     status: 'OK', 
     timestamp: new Date().toISOString(),
     version: '1.0.0'
+  });
+});
+
+// API Health check endpoint
+app.get('/api/health', (req, res) => {
+  res.status(200).json({ 
+    status: 'API OK', 
+    timestamp: new Date().toISOString(),
+    version: '1.0.0',
+    endpoints: [
+      '/api/auth',
+      '/api/assets', 
+      '/api/transfers',
+      '/api/purchases',
+      '/api/assignments'
+    ]
   });
 });
 

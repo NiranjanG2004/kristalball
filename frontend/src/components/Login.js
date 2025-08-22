@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from 'framer-motion';
 import { gsap } from 'gsap';
+import { API_ENDPOINTS } from '../config/api';
 import { 
   EyeIcon, 
   EyeSlashIcon, 
@@ -62,7 +63,7 @@ function Login({ onLogin }) {
 
   const fetchBases = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/auth/bases');
+      const response = await fetch(API_ENDPOINTS.AUTH.BASES);
       if (response.ok) {
         const data = await response.json();
         const uniqueBases = data.bases || [];
@@ -177,7 +178,7 @@ function Login({ onLogin }) {
         };
       }
       
-      const response = await fetch(`http://localhost:5000/api/auth/${endpoint}`, {
+      const response = await fetch(`${API_ENDPOINTS.AUTH.BASE}/${endpoint}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: kristalball-backend
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false  # You'll need to set this manually with your MongoDB Atlas URI
+      - key: FRONTEND_URL
+        value: https://your-netlify-app.netlify.app  # Update this after frontend deployment
